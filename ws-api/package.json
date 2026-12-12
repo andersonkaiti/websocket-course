@@ -1,8 +1,9 @@
 {
   "name": "ws-api",
   "type": "module",
-  "scripts": {},
   "devDependencies": {
+    "@aws-sdk/client-dynamodb": "^3.1188.0",
+    "@aws-sdk/lib-dynamodb": "^3.1188.0",
     "@biomejs/biome": "2.6.10",
     "@types/aws-lambda": "^8.10.164",
     "@types/node": "^26.6.11",

@@ -5,6 +5,9 @@ provider:
   runtime: nodejs24.x
   architecture: arm64
   region: sa-east-1
+  stage: ${opt:stage, "dev"}
+  environment:
+    CONNECTIONS_TABLE: !Ref ConnectionsTable
 
 package:
   individually: true
@@ -22,3 +25,6 @@ functions:
       - httpApi:
           path: /
           method: GET
+
+resources:
+  - ${file(./resources/connections-table.yml)}

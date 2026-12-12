@@ -8,6 +8,13 @@ provider:
   stage: ${opt:stage, "dev"}
   environment:
     CONNECTIONS_TABLE: !Ref ConnectionsTable
+  iam:
+    role:
+      statements:
+        - Effect: Allow
+          Action:
+            - dynamodb:PutItem
+          Resource: !GetAtt ConnectionsTable.Arn
 
 package:
   individually: true
@@ -19,12 +26,11 @@ build:
     sourcemap: false
 
 functions:
-  hello:
-    handler: src/functions/hello.handler
+  wsConnect:
+    handler: src/functions/ws-connect.handler
     events:
-      - httpApi:
-          path: /
-          method: GET
+      - websocket:
+          route: $connect
 
 resources:
   - ${file(./resources/connections-table.yml)}

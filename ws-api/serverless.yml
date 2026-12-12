@@ -14,6 +14,7 @@ provider:
         - Effect: Allow
           Action:
             - dynamodb:PutItem
+            - dynamodb:DeleteItem
           Resource: !GetAtt ConnectionsTable.Arn
 
 package:
@@ -31,6 +32,11 @@ functions:
     events:
       - websocket:
           route: $connect
+  wsDisconnect:
+    handler: src/functions/ws-disconnect.handler
+    events:
+      - websocket:
+          route: $disconnect
 
 resources:
   - ${file(./resources/connections-table.yml)}
